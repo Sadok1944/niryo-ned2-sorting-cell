@@ -1,0 +1,10 @@
+<launch>
+  <!-- Same simulation as: roslaunch niryo_robot_bringup desktop_gazebo_simulation.launch hardware_version:=ned2
+       but robot_description is replaced by our copy with the gripper oriented like the real Ned2. -->
+  <arg name="gui" default="true"/>
+  <include file="$(find niryo_robot_bringup)/launch/desktop_gazebo_simulation.launch">
+    <arg name="hardware_version" value="ned2"/>
+    <arg name="gui" value="$(arg gui)"/>
+  </include>
+  <param name="robot_description" command="$(find xacro)/xacro $(env HOME)/niryo_vision_project/description/niryo_ned2_gripper1_n_camera_fixed.urdf.xacro"/>
+</launch>
